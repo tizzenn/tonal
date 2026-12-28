@@ -48,7 +48,7 @@ Para colaborar con una prueba real, registra por pista: tonalidad de referencia,
 
 ## Licencia
 
-El repositorio todavía no declara una licencia de distribución. El PKGBUILD usa provisionalmente `license=('unknown')`; hay que elegir y añadir una licencia antes de publicar paquetes para terceros.
+Tonal se distribuye bajo la **GNU General Public License v3.0 (GPL-3.0-only)**. Consulta el texto completo en [`LICENSE`](LICENSE). Las versiones modificadas que se distribuyan deben conservar esta licencia y facilitar el código fuente correspondiente.
 
 ## Desarrollo
 
