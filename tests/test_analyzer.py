@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from tonal.analyzer import MAJOR, MINOR, _active_frames, _camelot, _estimate_key
+from tonal.analyzer import MAJOR, MINOR, _active_frames, _camelot, _estimate_key, _normalize_bpm
 
 
 class CamelotTests(unittest.TestCase):
@@ -34,6 +34,11 @@ class CamelotTests(unittest.TestCase):
             _estimate_key(np.zeros((12, 20)))
         with self.assertRaises(ValueError):
             _estimate_key(np.zeros((10, 20)))
+
+    def test_half_and_double_time_are_exposed(self):
+        self.assertEqual(_normalize_bpm(60), (120.0, 60.0, 240.0))
+        self.assertEqual(_normalize_bpm(200), (100.0, 50.0, 200.0))
+        self.assertEqual(_normalize_bpm(0), (0.0, 0.0, 0.0))
 
     def test_activity_mask_is_aligned(self):
         mask = _active_frames(np.array([0.0, 0.5, 1.0]), 5)
