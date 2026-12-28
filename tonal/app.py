@@ -167,7 +167,9 @@ class MainWindow(QMainWindow):
             self.file_label.setText(f"{result.filename} · {result.duration / 60:.2f} min")
             self.key_label.setText(result.key)
             self.details.setText(
-                f"Camelot: {result.camelot}     ·     BPM: {result.bpm:g}     ·     Confianza: {result.confidence}"
+                f"Camelot: {result.camelot}     ·     BPM: {result.bpm:g} "
+                f"(medio/doble: {result.bpm_half:g}/{result.bpm_double:g})"
+                f"     ·     Confianza: {result.confidence}"
             )
             self.alternatives.setText(
                 "Otras estimaciones: " + "  |  ".join(
@@ -179,7 +181,8 @@ class MainWindow(QMainWindow):
         self.file_label.setText(f"{len(self.last_results)} correctos · {len(failures)} errores")
         self.key_label.setText("Resultados por archivo")
         lines = [
-            f"{item.filename} — {item.key} · {item.camelot} · {item.bpm:g} BPM · {item.confidence}"
+            f"{item.filename} — {item.key} · {item.camelot} · "
+            f"{item.bpm:g} BPM ({item.bpm_half:g}/{item.bpm_double:g}) · {item.confidence}"
             for item in self.last_results
         ]
         if failures:
@@ -200,11 +203,11 @@ class MainWindow(QMainWindow):
         try:
             with open(path, "w", newline="", encoding="utf-8-sig") as handle:
                 writer = csv.writer(handle, delimiter=";")
-                writer.writerow(["archivo", "tonalidad", "modo", "camelot", "bpm", "confianza", "duracion_segundos"])
+                writer.writerow(["archivo", "tonalidad", "modo", "camelot", "bpm", "bpm_medio_tiempo", "bpm_doble_tiempo", "confianza", "duracion_segundos"])
                 for item in self.last_results:
                     writer.writerow([
                         item.filename, item.key, item.mode, item.camelot,
-                        item.bpm, item.confidence, round(item.duration, 2),
+                        item.bpm, item.bpm_half, item.bpm_double, item.confidence, round(item.duration, 2),
                     ])
             QMessageBox.information(self, "Tonal", f"CSV guardado en:\n{path}")
         except OSError as exc:
