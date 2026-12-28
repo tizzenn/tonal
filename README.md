@@ -1,24 +1,30 @@
 # Tonal
 
-Aplicación de escritorio para Linux que estima tonalidad, modo, rueda Camelot y BPM de archivos de audio. Todo el análisis se ejecuta localmente.
+Aplicación de escritorio para Linux que estima tonalidad, modo, rueda Camelot y BPM de archivos de audio. Todo el análisis se ejecuta localmente: no se suben canciones a ningún servidor.
 
-## Requisitos
+## Funciones
 
-- Python 3.10+
-- FFmpeg (recomendado para ampliar compatibilidad de formatos)
-- Dependencias Python declaradas en `pyproject.toml`
+- Análisis de uno o varios archivos por selección o arrastrando archivos a la ventana.
+- Estimación de tonalidad mayor/menor, Camelot, BPM y alternativas.
+- Etiqueta de confianza heurística (no es una probabilidad calibrada).
+- Exportación de resultados correctos a CSV separado por punto y coma, compatible con hojas de cálculo.
+- Procesamiento en segundo plano para mantener la interfaz disponible.
 
-En Arch Linux:
+Formatos habituales: MP3, WAV, FLAC, OGG, M4A y AIFF (la disponibilidad depende de FFmpeg y de los códecs instalados).
+
+## Instalar en Arch Linux
+
+Dependencias de sistema:
 
 ```bash
-sudo pacman -S --needed python python-pip ffmpeg
+sudo pacman -S --needed python python-pip python-pyside6 python-numpy python-soundfile ffmpeg
 ```
 
-## Instalación y ejecución
-
-Desde la carpeta del proyecto:
+Instalación desde el repositorio:
 
 ```bash
+git clone https://github.com/tizzenn/tonal.git
+cd tonal
 python -m venv .venv
 source .venv/bin/activate
 pip install -U pip
@@ -26,12 +32,35 @@ pip install -e .
 tonal
 ```
 
-## Estado
+En caso de que `librosa` no esté disponible en los repositorios habilitados, se instala en el entorno virtual mediante `pip install librosa`. No hace falta recurrir a repositorios de CachyOS.
 
-Primera versión de desarrollo. Incluye carga por selector o arrastrar/soltar, análisis de tonalidad mayor/menor, Camelot, BPM y una etiqueta heurística de confianza.
+## Instalar desde código fuente en Arch
+
+Se incluye un PKGBUILD de referencia. Desde la carpeta del proyecto:
+
+```bash
+makepkg -si
+```
+
+Revisa siempre las dependencias y el contenido del PKGBUILD antes de construir paquetes locales.
 
 ## Precisión y limitaciones
 
-La tonalidad automática es una estimación: canciones con modulaciones, afinaciones alternativas, bajos muy dominantes, armonías ambiguas o mezclas muy percusivas pueden confundir al algoritmo. La confianza compara la separación entre las mejores hipótesis y no es una probabilidad estadística calibrada.
+El motor usa chroma CQT sobre el componente armónico y perfiles Krumhansl-Kessler para comparar las 24 hipótesis de tonalidad. Los frames silenciosos o casi silenciosos se excluyen y se pondera la energía restante. El BPM se estima por seguimiento de pulsos y se muestra en un rango práctico de 70–180 BPM; esto no resuelve de forma definitiva la ambigüedad entre medio tiempo y doble tiempo.
 
-La siguiente fase debería validar el motor con un conjunto de canciones etiquetadas, añadir análisis por ventanas para detectar cambios y permitir ajustar manualmente la sección analizada.
+La tonalidad automática sigue siendo una estimación. Modulaciones, afinaciones alternativas, bajos dominantes, acordes ambiguos, intros sin armonía y mezclas muy percusivas pueden confundir al algoritmo. La confianza compara la separación entre las dos mejores hipótesis y no es una probabilidad estadística.
+
+## Validación
+
+Las pruebas unitarias comprueban las 24 plantillas sintéticas de tonalidad y las equivalencias Camelot. Eso valida el mapeo matemático, pero **no demuestra por sí solo precisión sobre canciones reales**. Para medirla de forma honesta hace falta un conjunto de pistas etiquetadas de forma independiente, incluyendo rap/hip-hop, música tonal y casos ambiguos. No se incluyen canciones comerciales en el repositorio.
+
+Para colaborar con una prueba real, registra por pista: tonalidad de referencia, modo, BPM medido, método de referencia y si hay cambios de tonalidad. Mantén los archivos de audio fuera del repositorio salvo que tengas derechos para distribuirlos.
+
+## Desarrollo
+
+```bash
+python -m unittest discover -s tests -v
+python -m compileall -q tonal
+```
+
+El workflow de GitHub Actions ejecuta instalación, compilación y pruebas en cada push a `main` y en cada pull request.
