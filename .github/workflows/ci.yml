@@ -34,3 +34,18 @@ jobs:
         run: python -c "from tonal.app import MainWindow"
       - name: Run tests
         run: python -m unittest discover -s tests -v
+
+  arch-package:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Install Arch build tools and runtime dependencies
+        run: |
+          pacman -Syu --noconfirm --needed base-devel git python python-build python-installer python-setuptools python-wheel pyside6 python-librosa python-numpy python-soundfile ffmpeg
+      - uses: actions/checkout@v4
+      - name: Build Arch package
+        run: |
+          useradd --create-home builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          su builder -c "cd '$GITHUB_WORKSPACE' && makepkg --noconfirm --cleanbuild"
