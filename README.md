@@ -6,6 +6,7 @@ Aplicación de escritorio para Linux que estima tonalidad, modo, rueda Camelot y
 
 - Análisis de uno o varios archivos por selección o arrastrando archivos a la ventana.
 - Estimación de tonalidad mayor/menor, Camelot, BPM y alternativas.
+- BPM principal acompañado de lecturas de medio tiempo y doble tiempo, para no ocultar la ambigüedad típica en música urbana y electrónica.
 - Etiqueta de confianza heurística (no es una probabilidad calibrada).
 - Exportación de resultados correctos a CSV separado por punto y coma, compatible con hojas de cálculo.
 - Procesamiento en segundo plano para mantener la interfaz disponible.
@@ -25,10 +26,9 @@ Instalación desde el repositorio:
 ```bash
 git clone https://github.com/tizzenn/tonal.git
 cd tonal
-python -m venv .venv
+python -m venv --system-site-packages .venv
 source .venv/bin/activate
-pip install -U pip
-pip install -e .
+pip install -e . --no-deps
 tonal
 ```
 
