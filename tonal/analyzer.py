@@ -45,6 +45,8 @@ class Analysis:
     mode: str
     camelot: str
     bpm: float
+    bpm_half: float
+    bpm_double: float
     confidence: str
     alternatives: list[tuple[str, float]]
     duration: float
@@ -81,6 +83,18 @@ def _estimate_key(chroma: np.ndarray) -> list[tuple[float, int, str]]:
             score = float(np.dot(profile, rotated) / (np.linalg.norm(profile) * np.linalg.norm(rotated)))
             candidates.append((score, index, mode))
     return sorted(candidates, key=lambda item: item[0], reverse=True)
+
+
+def _normalize_bpm(raw_bpm: float) -> tuple[float, float, float]:
+    """Return display tempo plus half-time and double-time interpretations."""
+    bpm = float(raw_bpm)
+    if not np.isfinite(bpm) or bpm < 1:
+        return 0.0, 0.0, 0.0
+    while bpm < 70:
+        bpm *= 2
+    while bpm > 180:
+        bpm /= 2
+    return round(bpm, 1), round(bpm / 2, 1), round(bpm * 2, 1)
 
 
 def _confidence(best: float, second: float) -> str:
@@ -142,22 +156,18 @@ def analyze(path: str | Path) -> Analysis:
     tempo, _ = librosa.beat.beat_track(
         y=y, sr=sr, hop_length=HOP_LENGTH, units="beat"
     )
-    bpm_value = float(np.asarray(tempo).reshape(-1)[0])
-    if not np.isfinite(bpm_value) or bpm_value < 1:
-        bpm_value = 0.0
-    else:
-        # Keep a DJ-friendly display range; half/double-time ambiguity remains.
-        while bpm_value < 70:
-            bpm_value *= 2
-        while bpm_value > 180:
-            bpm_value /= 2
+    bpm_value, bpm_half, bpm_double = _normalize_bpm(
+        float(np.asarray(tempo).reshape(-1)[0])
+    )
 
     return Analysis(
         filename=path.name,
         key=f"{_key_name(best_index)} {'mayor' if best_mode == 'major' else 'menor'}",
         mode=best_mode,
         camelot=_camelot(best_index, best_mode),
-        bpm=round(bpm_value, 1),
+        bpm=bpm_value,
+        bpm_half=bpm_half,
+        bpm_double=bpm_double,
         confidence=confidence,
         alternatives=[
             (f"{_key_name(index)} {'mayor' if mode == 'major' else 'menor'}", round(score, 3))
