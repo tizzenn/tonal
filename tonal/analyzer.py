@@ -154,7 +154,7 @@ def analyze(path: str | Path) -> Analysis:
     confidence = _confidence(best_score, candidates[1][0])
 
     tempo, _ = librosa.beat.beat_track(
-        y=y, sr=sr, hop_length=HOP_LENGTH, units="beat"
+        y=y, sr=sr, hop_length=HOP_LENGTH
     )
     bpm_value, bpm_half, bpm_double = _normalize_bpm(
         float(np.asarray(tempo).reshape(-1)[0])
