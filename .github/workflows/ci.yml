@@ -29,7 +29,9 @@ jobs:
           pip install numpy librosa soundfile PySide6-Essentials
           pip install -e . --no-deps
       - name: Compile Python sources
-        run: python -m compileall -q tonal
+        run: python -m compileall -q tonal benchmarks tests
+      - name: Check benchmark CLI
+        run: python benchmarks/run_benchmark.py --help
       - name: Import desktop application
         run: python -c "from tonal.app import MainWindow"
       - name: Run tests
