@@ -42,7 +42,9 @@ La tonalidad automática sigue siendo una estimación. Modulaciones, afinaciones
 
 ## Validación
 
-Las pruebas unitarias comprueban las 24 plantillas sintéticas de tonalidad y las equivalencias Camelot. Eso valida el mapeo matemático, pero **no demuestra por sí solo precisión sobre canciones reales**. Para medirla de forma honesta hace falta un conjunto de pistas etiquetadas de forma independiente, incluyendo rap/hip-hop, música tonal y casos ambiguos. No se incluyen canciones comerciales en el repositorio. En `benchmarks/benchmark-template.csv` tienes una plantilla para registrar referencias verificadas sin subir el audio.
+El CI comprueba las 24 plantillas de tonalidad y las equivalencias Camelot. Además, una prueba de extremo a extremo genera progresiones de acordes sintéticas en las 24 tonalidades (mayor y menor), las guarda como WAV y las pasa por el analizador completo: decodificación, separación armónica, chroma CQT y clasificación. Esto comprueba el recorrido técnico con audio real generado, pero **no demuestra por sí solo precisión sobre canciones reales**.
+
+Para medir el rendimiento musical de forma honesta hace falta un conjunto de pistas etiquetadas de forma independiente, incluyendo rap/hip-hop, música tonal y casos ambiguos. No se incluyen canciones comerciales en el repositorio. En `benchmarks/benchmark-template.csv` tienes una plantilla para registrar referencias verificadas sin subir el audio.
 
 Para colaborar con una prueba real, registra por pista: tonalidad de referencia, modo, BPM medido, método de referencia y si hay cambios de tonalidad. Mantén los archivos de audio fuera del repositorio salvo que tengas derechos para distribuirlos.
 
@@ -57,4 +59,4 @@ python -m unittest discover -s tests -v
 python -m compileall -q tonal
 ```
 
-El workflow de GitHub Actions ejecuta instalación, compilación y pruebas en cada push a `main` y en cada pull request.
+El workflow de GitHub Actions instala las dependencias de análisis y Qt, comprueba la compilación, importa la interfaz y ejecuta las pruebas en cada push a `main` y en cada pull request.
