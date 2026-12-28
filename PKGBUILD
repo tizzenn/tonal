@@ -7,11 +7,11 @@ url="https://github.com/tizzenn/tonal"
 license=('GPL-3.0-only')
 depends=('python' 'pyside6' 'python-librosa' 'python-numpy' 'python-soundfile' 'ffmpeg')
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-source=("${pkgname}::git+${url}.git#branch=main")
+source=("tonal-src::git+${url}.git#branch=main")
 sha256sums=('SKIP')
 
 build() {
-  cd "$srcdir/$pkgname"
+  cd "$srcdir/tonal-src"
   python -m build --wheel --no-isolation
 }
 
