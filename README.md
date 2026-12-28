@@ -14,10 +14,10 @@ Formatos habituales: MP3, WAV, FLAC, OGG, M4A y AIFF (la disponibilidad depende 
 
 ## Instalar en Arch Linux
 
-Dependencias de sistema:
+Todas las dependencias de ejecución están en los repositorios oficiales de Arch:
 
 ```bash
-sudo pacman -S --needed python python-pip python-pyside6 python-numpy python-soundfile ffmpeg
+sudo pacman -S --needed python pyside6 python-librosa python-numpy python-soundfile ffmpeg
 ```
 
 Instalación desde el repositorio:
@@ -32,17 +32,7 @@ pip install -e .
 tonal
 ```
 
-En caso de que `librosa` no esté disponible en los repositorios habilitados, se instala en el entorno virtual mediante `pip install librosa`. No hace falta recurrir a repositorios de CachyOS.
-
-## Instalar desde código fuente en Arch
-
-Se incluye un PKGBUILD de referencia. Desde la carpeta del proyecto:
-
-```bash
-makepkg -si
-```
-
-Revisa siempre las dependencias y el contenido del PKGBUILD antes de construir paquetes locales.
+El entorno virtual evita mezclar dependencias de pip con los paquetes gestionados por pacman. Si prefieres usar exclusivamente paquetes de Arch, el PKGBUILD incluido permite construir una instalación local con `makepkg -si`.
 
 ## Precisión y limitaciones
 
@@ -55,6 +45,10 @@ La tonalidad automática sigue siendo una estimación. Modulaciones, afinaciones
 Las pruebas unitarias comprueban las 24 plantillas sintéticas de tonalidad y las equivalencias Camelot. Eso valida el mapeo matemático, pero **no demuestra por sí solo precisión sobre canciones reales**. Para medirla de forma honesta hace falta un conjunto de pistas etiquetadas de forma independiente, incluyendo rap/hip-hop, música tonal y casos ambiguos. No se incluyen canciones comerciales en el repositorio.
 
 Para colaborar con una prueba real, registra por pista: tonalidad de referencia, modo, BPM medido, método de referencia y si hay cambios de tonalidad. Mantén los archivos de audio fuera del repositorio salvo que tengas derechos para distribuirlos.
+
+## Licencia
+
+El repositorio todavía no declara una licencia de distribución. El PKGBUILD usa provisionalmente `license=('unknown')`; hay que elegir y añadir una licencia antes de publicar paquetes para terceros.
 
 ## Desarrollo
 
