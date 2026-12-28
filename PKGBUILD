@@ -1,6 +1,6 @@
 pkgname=tonal
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Local music key, Camelot and tempo analyzer"
 arch=('x86_64')
 url="https://github.com/tizzenn/tonal"
@@ -16,6 +16,6 @@ build() {
 }
 
 package() {
-  cd "$srcdir/$pkgname"
+  cd "$srcdir/tonal-src"
   python -m installer --destdir="$pkgdir" dist/*.whl
 }
