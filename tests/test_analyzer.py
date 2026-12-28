@@ -20,6 +20,15 @@ class CamelotTests(unittest.TestCase):
         self.assertEqual(_camelot(8, "major"), "4B")   # A-flat major
         self.assertEqual(_camelot(10, "minor"), "3A")  # B-flat minor
 
+    def test_every_major_and_minor_key_has_a_camelot_code(self):
+        codes = [
+            _camelot(index, mode)
+            for index in range(12)
+            for mode in ("major", "minor")
+        ]
+        self.assertNotIn("—", codes)
+        self.assertEqual(len(set(codes)), 24)
+
     def test_all_24_key_profiles(self):
         for index in range(12):
             for mode, template in (("major", MAJOR), ("minor", MINOR)):
