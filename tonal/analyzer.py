@@ -120,15 +120,18 @@ def analyze(path: str | Path) -> Analysis:
     energy = librosa.feature.rms(
         y=harmonic, frame_length=2048, hop_length=HOP_LENGTH, center=True
     )[0]
+    # Align RMS and chroma before applying the same activity mask to both.
+    if energy.size != chroma.shape[1] and energy.size:
+        energy = np.interp(
+            np.linspace(0.0, 1.0, chroma.shape[1]),
+            np.linspace(0.0, 1.0, energy.size),
+            energy,
+        )
     active = _active_frames(energy, chroma.shape[1])
     selected = chroma[:, active]
 
     # Down-weight very quiet frames while retaining quieter sustained notes.
-    frame_energy = np.interp(
-        np.linspace(0.0, 1.0, selected.shape[1]),
-        np.linspace(0.0, 1.0, energy.size),
-        energy,
-    ) if energy.size and selected.shape[1] else np.ones(selected.shape[1])
+    frame_energy = energy[active] if energy.size else np.ones(selected.shape[1])
     weights = np.sqrt(np.maximum(frame_energy, 1e-8))
     profile_chroma = selected * weights[np.newaxis, :]
     candidates = _estimate_key(profile_chroma)
