@@ -18,7 +18,7 @@ Formatos habituales: MP3, WAV, FLAC, OGG, M4A y AIFF (la disponibilidad depende 
 Todas las dependencias de ejecución están en los repositorios oficiales de Arch:
 
 ```bash
-sudo pacman -S --needed python pyside6 python-librosa python-numpy python-soundfile ffmpeg
+sudo pacman -S --needed python python-pip pyside6 python-librosa python-numpy python-soundfile ffmpeg
 ```
 
 Instalación desde el repositorio:
@@ -42,7 +42,7 @@ La tonalidad automática sigue siendo una estimación. Modulaciones, afinaciones
 
 ## Validación
 
-Las pruebas unitarias comprueban las 24 plantillas sintéticas de tonalidad y las equivalencias Camelot. Eso valida el mapeo matemático, pero **no demuestra por sí solo precisión sobre canciones reales**. Para medirla de forma honesta hace falta un conjunto de pistas etiquetadas de forma independiente, incluyendo rap/hip-hop, música tonal y casos ambiguos. No se incluyen canciones comerciales en el repositorio.
+Las pruebas unitarias comprueban las 24 plantillas sintéticas de tonalidad y las equivalencias Camelot. Eso valida el mapeo matemático, pero **no demuestra por sí solo precisión sobre canciones reales**. Para medirla de forma honesta hace falta un conjunto de pistas etiquetadas de forma independiente, incluyendo rap/hip-hop, música tonal y casos ambiguos. No se incluyen canciones comerciales en el repositorio. En `benchmarks/benchmark-template.csv` tienes una plantilla para registrar referencias verificadas sin subir el audio.
 
 Para colaborar con una prueba real, registra por pista: tonalidad de referencia, modo, BPM medido, método de referencia y si hay cambios de tonalidad. Mantén los archivos de audio fuera del repositorio salvo que tengas derechos para distribuirlos.
 
