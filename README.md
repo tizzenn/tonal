@@ -18,7 +18,7 @@ Formatos habituales: MP3, WAV, FLAC, OGG, M4A y AIFF (la disponibilidad depende 
 Todas las dependencias de ejecución están en los repositorios oficiales de Arch:
 
 ```bash
-sudo pacman -S --needed python python-pip pyside6 python-librosa python-numpy python-soundfile ffmpeg
+sudo pacman -S --needed python python-pip python-setuptools pyside6 python-librosa python-numpy python-soundfile ffmpeg
 ```
 
 Instalación desde el repositorio:
@@ -28,7 +28,7 @@ git clone https://github.com/tizzenn/tonal.git
 cd tonal
 python -m venv --system-site-packages .venv
 source .venv/bin/activate
-pip install -e . --no-deps
+pip install -e . --no-deps --no-build-isolation
 tonal
 ```
 
