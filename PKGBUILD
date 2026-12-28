@@ -1,8 +1,8 @@
 pkgname=tonal
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Local music key, Camelot and tempo analyzer"
-arch=('any')
+arch=('x86_64')
 url="https://github.com/tizzenn/tonal"
 license=('GPL-3.0-only')
 depends=('python' 'pyside6' 'python-librosa' 'python-numpy' 'python-soundfile' 'ffmpeg')
