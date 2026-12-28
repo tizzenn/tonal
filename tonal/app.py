@@ -141,6 +141,8 @@ class MainWindow(QMainWindow):
             self.start_analysis(paths)
 
     def start_analysis(self, paths: list[str]):
+        if self.worker is not None and self.worker.isRunning():
+            return
         self.choose.setEnabled(False)
         self.choose_many.setEnabled(False)
         self.export_button.setEnabled(False)
