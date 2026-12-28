@@ -19,12 +19,14 @@ jobs:
         with:
           python-version: "3.12"
           cache: "pip"
-      - name: Install analysis and test dependencies
+      - name: Install application and test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install numpy librosa soundfile
+          pip install numpy librosa soundfile PySide6
           pip install -e . --no-deps
       - name: Compile Python sources
         run: python -m compileall -q tonal
+      - name: Import desktop application
+        run: python -c "from tonal.app import MainWindow"
       - name: Run tests
         run: python -m unittest discover -s tests -v
