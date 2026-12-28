@@ -27,9 +27,9 @@ PITCH_CLASS = {
 
 def normalize_mode(value: str) -> str:
     value = value.strip().lower()
-    if value in {"major", "mayor", "maj", "m"}:
+    if value in {"major", "mayor", "maj"}:
         return "major"
-    if value in {"minor", "menor", "min"}:
+    if value in {"minor", "menor", "min", "m"}:
         return "minor"
     return ""
 
