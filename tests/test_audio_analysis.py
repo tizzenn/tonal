@@ -35,22 +35,21 @@ def make_chord_progression(root: int, mode: str, duration: float = 8.0) -> np.nd
 
 
 class AudioAnalysisTests(unittest.TestCase):
-    def test_key_detection_on_synthesized_audio(self):
-        # These end-to-end cases exercise decoding, harmonic separation,
-        # CQT chroma extraction and key ranking together.
+    def test_key_detection_on_all_24_synthesized_keys(self):
+        # End-to-end: WAV decoding, harmonic separation, CQT chroma and ranking.
         references = (
-            (0, "major"),
-            (6, "major"),
-            (9, "minor"),
-            (3, "minor"),
+            (root, mode)
+            for root in range(12)
+            for mode in ("major", "minor")
         )
         with tempfile.TemporaryDirectory() as directory:
             for root, mode in references:
                 with self.subTest(root=PITCHES[root], mode=mode):
-                    path = Path(directory) / f"{PITCHES[root]}-{mode}.wav"
+                    path = Path(directory) / f"{root}-{mode}.wav"
                     sf.write(path, make_chord_progression(root, mode), SAMPLE_RATE)
                     result = analyze(path)
-                    self.assertEqual(result.key, f"{PITCHES[root]} {'mayor' if mode == 'major' else 'menor'}")
+                    expected_mode = "mayor" if mode == "major" else "menor"
+                    self.assertEqual(result.key, f"{PITCHES[root]} {expected_mode}")
                     self.assertEqual(result.mode, mode)
                     self.assertNotEqual(result.camelot, "—")
 
